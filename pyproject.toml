@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["meson-python==0.22.1", "meson==1.13.0"]
+build-backend = "mesonpy"
 
 [project]
 name = "graph-databases"
@@ -29,16 +29,6 @@ classifiers = [
 Homepage = "https://github.com/sagemath/data-graphs"
 Repository = "https://github.com/sagemath/data-graphs"
 Issues = "https://github.com/sagemath/data-graphs/issues"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
-include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.setuptools.package-data]
-"graph_databases.data" = ["*.db", "*.json", "*.xml", "*.txt"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"

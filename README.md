@@ -58,6 +58,19 @@ Only known top-level resource names are accepted.  The package never modifies
 its installed resources; applications that download updates should store them
 in a separate user-writable location.
 
+## Development
+
+```console
+python -m pip install build pytest
+python -m build
+python -m pip install dist/*.whl
+python -m pytest
+```
+
+The build uses meson-python and produces a pure-Python wheel from the source
+distribution. Commit changes before building an sdist: Meson includes the
+files from the current Git commit.
+
 ## Releases
 
 Publishing a GitHub Release runs the repository's `Release` GitHub Actions
