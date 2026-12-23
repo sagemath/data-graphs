@@ -19,6 +19,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m pip install --upgrade pip
-      - run: python -m pip install . pytest
-      - run: python -m pytest
+      - name: Install build and test tools
+        run: python -m pip install --upgrade build pytest twine
+      - name: Build sdist, then wheel from sdist
+        run: python -m build
+      - name: Check distribution metadata
+        run: python -m twine check dist/*
+      - name: Install wheel
+        run: python -m pip install --no-deps dist/*.whl
+      - name: Test installed resources outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: python -m pytest "$GITHUB_WORKSPACE/tests"
